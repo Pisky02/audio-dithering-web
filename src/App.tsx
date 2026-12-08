@@ -17,7 +17,7 @@ import { Graphs } from "./components/Graphs.tsx";
 const DEFAULT_PARAMS: DspParameters = {
   signalType: "sine",
   frequency: 440,
-  amplitude: 0.75,
+  amplitude: 0.7,
   sampleRate: 44100,
   bitDepth: 4,
   ditherType: "none",

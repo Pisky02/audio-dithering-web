@@ -86,13 +86,13 @@ export function BlockDiagram({
 
             <label className="block-diagram__field">
               <span>
-                Amplituda: <strong>{params.amplitude.toFixed(2)}</strong>
+                Amplituda<strong>{params.amplitude.toFixed(1)}</strong>
               </span>
               <input
                 type="range"
-                min={0.01}
+                min={0.1}
                 max={1}
-                step={0.01}
+                step={0.1}
                 value={params.amplitude}
                 onChange={(e) =>
                   onChange({ amplitude: Number(e.target.value) })
@@ -101,7 +101,6 @@ export function BlockDiagram({
             </label>
           </div>
         )}
-
         {params.signalType === "upload" && (
           <div className="block-diagram__row">
             <input
