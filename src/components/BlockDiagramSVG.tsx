@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { DspParameters, SignalType } from "../audio/signalProcessor.ts";
 import type { DitherType } from "../audio/blocks/ditherGenerator.ts";
 import type { NoiseShapingType } from "../audio/blocks/noiseShaper.ts";
@@ -118,10 +119,18 @@ interface QuantizerBlockProps {
 }
 
 function QuantizerBlock({ bitDepth, onChange }: QuantizerBlockProps) {
-  const handleChange = (raw: string) => {
-    const v = Math.round(Number(raw));
-    if (Number.isFinite(v))
-      onChange({ bitDepth: Math.min(16, Math.max(1, v)) });
+  const [inputValue, setInputValue] = useState(String(bitDepth));
+  const handleChange = () => {
+    const newValue = Number(inputValue);
+
+    if (inputValue.trim() === "" || !Number.isFinite(newValue)) {
+      setInputValue(String(bitDepth));
+      return;
+    }
+
+    const nextBitDepth = Math.min(16, Math.max(1, Math.round(newValue)));
+    setInputValue(String(nextBitDepth));
+    onChange({ bitDepth: nextBitDepth });
   };
 
   return (
@@ -148,10 +157,16 @@ function QuantizerBlock({ bitDepth, onChange }: QuantizerBlockProps) {
           min={1}
           max={16}
           step={1}
-          value={bitDepth}
+          value={inputValue}
           className="diagram-select"
           aria-label="Bitová hloubka"
-          onChange={(e) => handleChange(e.target.value)}
+          onChange={(e) => setInputValue(e.target.value)}
+          onBlur={handleChange}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.currentTarget.blur();
+            }
+          }}
         />
       </foreignObject>
     </g>
