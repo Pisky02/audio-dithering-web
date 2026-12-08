@@ -50,7 +50,15 @@ function App() {
       lastDither.current = updated.ditherType;
     if (updated.noiseShapingType && updated.noiseShapingType !== "none")
       lastNs.current = updated.noiseShapingType;
-    setParams((previous) => ({ ...previous, ...updated }));
+    setParams((previous) => {
+      const next = { ...previous, ...updated };
+      if (updated.signalType && updated.signalType !== previous.signalType) {
+        const isAudio =
+          updated.signalType === "example" || updated.signalType === "upload";
+        next.amplitude = isAudio ? 1 : 0.7;
+      }
+      return next;
+    });
   };
 
   const handleFileUpload = async (file: File) => {

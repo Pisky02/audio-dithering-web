@@ -66,8 +66,8 @@ export function BlockDiagram({
       />
 
       <div className="block-diagram__controls">
-        {isGenerated && (
-          <div className="block-diagram__row">
+        <div className="block-diagram__row">
+          {isGenerated && (
             <label className="block-diagram__field">
               <span>
                 Frekvence: <strong>{params.frequency} Hz</strong>
@@ -83,24 +83,24 @@ export function BlockDiagram({
                 }
               />
             </label>
+          )}
 
-            <label className="block-diagram__field">
-              <span>
-                Amplituda<strong>{params.amplitude.toFixed(1)}</strong>
-              </span>
-              <input
-                type="range"
-                min={0.1}
-                max={1}
-                step={0.1}
-                value={params.amplitude}
-                onChange={(e) =>
-                  onChange({ amplitude: Number(e.target.value) })
-                }
-              />
-            </label>
-          </div>
-        )}
+          <label className="block-diagram__field">
+            <span>
+              {isGenerated ? "Amplituda:" : "Zesílení vstupu:"}{" "}
+              <strong>{params.amplitude.toFixed(1)}</strong>
+            </span>
+            <input
+              type="range"
+              min={0.1}
+              max={isGenerated ? 1 : 4}
+              step={0.1}
+              value={params.amplitude}
+              onChange={(e) => onChange({ amplitude: Number(e.target.value) })}
+            />
+          </label>
+        </div>
+
         {params.signalType === "upload" && (
           <div className="block-diagram__row">
             <input

@@ -27,6 +27,15 @@ export interface DspResult {
   sampleRate: number;
 }
 
+function scaleSamples(samples: Float32Array, gain: number): Float32Array {
+  if (gain === 1) return samples;
+  const scaled = new Float32Array(samples.length);
+  for (let i = 0; i < samples.length; i++) {
+    scaled[i] = samples[i] * gain;
+  }
+  return scaled;
+}
+
 export function runSignalProcessor(
   params: DspParameters,
   exampleAudio: DecodedAudio | null,
@@ -41,14 +50,14 @@ export function runSignalProcessor(
   // Audio se zpracuje s dekódovanou vzorkovací frekvencí, generovaný signál s vybranou.
   switch (params.signalType) {
     case "example":
-      input = exampleAudio ? exampleAudio.samples : new Float32Array(2048);
+      input = scaleSamples(exampleAudio ? exampleAudio.samples : new Float32Array(2048), params.amplitude);
       inputSampleRate = exampleAudio
         ? exampleAudio.sampleRate
         : params.sampleRate;
       break;
 
     case "upload":
-      input = uploadedAudio ? uploadedAudio.samples : new Float32Array(2048);
+      input = scaleSamples(uploadedAudio ? uploadedAudio.samples : new Float32Array(2048), params.amplitude);
       inputSampleRate = uploadedAudio
         ? uploadedAudio.sampleRate
         : params.sampleRate;
