@@ -1,0 +1,196 @@
+.block-diagram__svg {
+  --ink: #1e293b;
+  --dither-stroke: #cbd5e1;
+  --dither-fill: #f8fafc;
+  --dither-label: #94a3b8;
+  --dither-width: 1.5;
+  --dither-dash: 4 3;
+  --ns-stroke: #cbd5e1;
+  --ns-fill: #f8fafc;
+  --ns-label: #94a3b8;
+  --ns-box-label: #94a3b8;
+  --ns-line-width: 1.5;
+  --ns-shape-width: 1.5;
+  --ns-box-width: 1.5;
+  --ns-dash: 4 3;
+}
+
+.block-diagram__svg.is-dither-active {
+  --dither-stroke: #2563eb;
+  --dither-fill: #eff6ff;
+  --dither-label: #1d4ed8;
+  --dither-width: 2;
+  --dither-dash: none;
+}
+
+.block-diagram__svg.is-ns-active {
+  --ns-stroke: #059669;
+  --ns-fill: #ecfdf5;
+  --ns-label: #047857;
+  --ns-box-label: #065f46;
+  --ns-line-width: 2;
+  --ns-shape-width: 2;
+  --ns-box-width: 2.2;
+  --ns-dash: none;
+}
+
+.is-dither-active .diagram-select--dither,
+.is-ns-active .diagram-select--ns {
+  border-color: var(--control-border-hover);
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.diagram-arrow-main,
+.diagram-label-main,
+.diagram-quantizer-title {
+  fill: var(--ink);
+}
+
+.diagram-label-main,
+.diagram-quantizer-title {
+  font-weight: 700;
+}
+
+.diagram-label-main {
+  font-size: 15px;
+}
+
+.diagram-quantizer-title {
+  font-size: 16px;
+}
+
+.diagram-input-box,
+.diagram-quantizer-box {
+  stroke: var(--ink);
+}
+
+.diagram-input-box {
+  fill: #f8fafc;
+  stroke-width: 2;
+}
+
+.diagram-quantizer-box {
+  fill: #f1f5f9;
+  stroke-width: 2.2;
+}
+
+.diagram-endpoint {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.diagram-line-main,
+.diagram-sum-cross {
+  stroke: var(--ink);
+}
+
+.diagram-line-main {
+  stroke-width: 2;
+}
+
+.diagram-sum-cross {
+  stroke-width: 1.5;
+}
+
+.diagram-arrow-dither {
+  fill: var(--dither-stroke);
+}
+
+.diagram-sum-dither {
+  fill: var(--dither-fill);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.diagram-dither-box,
+.diagram-dither-line {
+  stroke: var(--dither-stroke);
+  stroke-width: var(--dither-width);
+  stroke-dasharray: var(--dither-dash);
+}
+
+.diagram-dither-box {
+  fill: var(--dither-fill);
+}
+
+.diagram-dither-text {
+  fill: var(--dither-label);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.is-dither-active .diagram-sum-dither {
+  stroke: var(--dither-stroke);
+}
+
+.is-dither-active .diagram-dither-text {
+  font-weight: 700;
+}
+
+.diagram-arrow-ns,
+.diagram-ns-dot {
+  fill: var(--ns-stroke);
+}
+
+.diagram-sum-ns {
+  fill: #f8fafc;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.diagram-ns-line,
+.diagram-ns-box {
+  stroke: var(--ns-stroke);
+  stroke-width: var(--ns-line-width);
+  stroke-dasharray: var(--ns-dash);
+}
+
+.diagram-ns-line {
+  fill: none;
+}
+
+.diagram-ns-sum,
+.diagram-ns-box {
+  fill: var(--ns-fill);
+}
+
+.diagram-ns-sum,
+.diagram-ns-cross {
+  stroke: var(--ns-stroke);
+  stroke-width: var(--ns-shape-width);
+}
+
+.diagram-ns-minus,
+.diagram-ns-box-text,
+.diagram-ns-error-label {
+  fill: var(--ns-label);
+}
+
+.diagram-ns-minus,
+.diagram-ns-box-text {
+  font-weight: 700;
+}
+
+.diagram-ns-minus {
+  font-size: 16px;
+}
+
+.diagram-ns-box-text {
+  fill: var(--ns-box-label);
+  font-size: 15px;
+}
+
+.diagram-ns-error-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.is-ns-active .diagram-sum-ns {
+  stroke: var(--ns-stroke);
+}
+
+.is-ns-active .diagram-ns-box {
+  stroke-width: var(--ns-box-width);
+}

@@ -1,0 +1,63 @@
+:root {
+  font-family: system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --control-focus: #64748b;
+  --control-border-hover: #94a3b8;
+  --control-hover: #f1f5f9;
+  --control-active: #e2e8f0;
+  accent-color: var(--control-focus);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:where(button, input, select):focus-visible {
+  outline: 2px solid var(--control-focus);
+  outline-offset: 2px;
+}
+
+:where(button, select, input[type="number"], input[type="file"]) {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+:where(button, select, input[type="number"], input[type="file"]):hover {
+  border-color: var(--control-border-hover);
+}
+
+:where(button, select, input[type="number"], input[type="file"]):active {
+  background-color: var(--control-active);
+}
+
+select option:checked {
+  background-color: var(--control-active);
+  color: #1e293b;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+main {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 16px;
+  }
+}
+
+#root {
+  min-height: 100vh;
+}

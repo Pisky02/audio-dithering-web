@@ -1,0 +1,81 @@
+.graphs-section {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.graphs-section > div {
+  min-width: 0;
+}
+
+.graphs-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.graphs-section__title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.graphs-section__legend {
+  margin: 8px 0;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.graphs-section__legend-toggle {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.graphs-section__legend-toggle:hover {
+  background: var(--control-hover);
+}
+
+.graphs-section__legend-toggle[aria-pressed="false"] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.graphs-section__legend-toggle:active {
+  background: var(--control-active);
+}
+
+.graphs-section__legend-item--input {
+  color: #2563eb;
+}
+
+.graphs-section__legend-item--output {
+  color: #dc2626;
+}
+
+.graphs-section__legend-item--error {
+  color: #16a34a;
+}
+
+.graphs-section__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .graphs-section {
+    grid-template-columns: 1fr;
+  }
+}
