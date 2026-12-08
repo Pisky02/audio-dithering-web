@@ -42,7 +42,7 @@ export function runSignalProcessor(
   uploadedAudio: DecodedAudio | null,
 ): DspResult {
   // Jeden kvantizační krok pokrývá 2 / 2^bitDepth normalizovaného rozsahu.
-  const LSB = Math.pow(2, 1 - params.bitDepth);
+  const Q = Math.pow(2, 1 - params.bitDepth);
 
   let input: Float32Array;
   let inputSampleRate = params.sampleRate;
@@ -76,7 +76,7 @@ export function runSignalProcessor(
   const length = input.length;
   const output = new Float32Array(length);
   const error = new Float32Array(length);
-  const maxLoopError = 1.5 * LSB;
+  const maxLoopError = 1.5 * Q;
   // Noise shaping pracuje s předchozími chybami kvantizace, nejnovější je první.
   const errorHistory = [0, 0, 0];
 
@@ -84,8 +84,8 @@ export function runSignalProcessor(
     const x = input[n];
     const feedback = noiseShaping(params.noiseShapingType, errorHistory);
     const u = x - feedback;
-    const d = dither(params.ditherType, LSB);
-    const y = quantize(u + d, LSB);
+    const d = dither(params.ditherType, Q);
+    const y = quantize(u + d, Q);
 
     // Omezí uloženou chybu, aby se extrémní hodnota nepřenášela do další iterace.
     const rawLoopError = y - u;

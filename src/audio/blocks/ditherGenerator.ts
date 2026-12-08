@@ -4,13 +4,13 @@ function rpdf(): number {
   return Math.random() - 0.5;
 }
 
-export function dither(type: DitherType, LSB: number): number {
+export function dither(type: DitherType, Q: number): number {
   switch (type) {
     case "rpdf":
-      return rpdf() * LSB;
+      return rpdf() * Q;
     case "tpdf":
       // Součet dvou nezávislých rovnoměrných hodnot vytvoří trojúhelníkové rozdělení.
-      return (rpdf() + rpdf()) * LSB;
+      return (rpdf() + rpdf()) * Q;
     default:
       return 0;
   }
