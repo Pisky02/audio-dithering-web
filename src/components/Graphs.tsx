@@ -315,7 +315,7 @@ export function Graphs({
         <canvas
           ref={timeCanvasRef}
           width={800}
-          height={240}
+          height={260}
           className="graphs-section__canvas"
         />
       </div>
